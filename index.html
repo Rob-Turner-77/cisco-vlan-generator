@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cisco 9300 VLAN Config Generator</title>
+<meta name="description" content="Build a Cisco IOS-XE config file for changing port VLANs on a Catalyst 9300.">
+<meta name="theme-color" content="#0B2545">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="9300 VLANs">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <div>
+    <h1>9300 VLAN Config</h1>
+    <p>Pick ports, pick VLANs, get a Cisco config file.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="setup-h">
+    <h2 id="setup-h">Switch setup</h2>
+    <div class="setup">
+      <div class="field">
+        <span class="lbl" id="ports-lbl">Ports</span>
+        <div class="seg" role="group" aria-labelledby="ports-lbl" id="portCount">
+          <button type="button" data-value="24">24</button>
+          <button type="button" data-value="48">48</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lbl" id="prefix-lbl">Interface</span>
+        <div class="seg" role="group" aria-labelledby="prefix-lbl" id="prefix">
+          <button type="button" data-value="Gi">Gi</button>
+          <button type="button" data-value="Tw">Tw</button>
+          <button type="button" data-value="Te">Te</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="member">Stack member</label>
+        <select id="member"></select>
+      </div>
+      <div class="field grow">
+        <label class="lbl" for="label">Switch name (optional)</label>
+        <input id="label" type="text" placeholder="e.g. FOH-SW1" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60">
+      </div>
+    </div>
+    <p class="hint" id="naming"></p>
+  </section>
+
+  <section class="card" aria-labelledby="vlan-h">
+    <h2 id="vlan-h">1. Choose a VLAN</h2>
+    <p class="hint" id="brushHint"></p>
+    <div class="pills" id="pills" role="group" aria-label="VLAN to assign"></div>
+  </section>
+
+  <section class="card" aria-labelledby="range-h">
+    <h2 id="range-h">2. Quick range</h2>
+    <p class="hint long">Set a whole run of ports in one go, for example ports 1 to 12 on VLAN 1341.</p>
+    <div class="range">
+      <div class="field">
+        <label class="lbl" for="fromPort">From</label>
+        <select id="fromPort"></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="toPort">To</label>
+        <select id="toPort"></select>
+      </div>
+      <div class="field vlan-field">
+        <label class="lbl" for="rangeVlan">VLAN</label>
+        <select id="rangeVlan"></select>
+      </div>
+      <button type="button" class="btn primary" id="applyRange">Apply range</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="ports-h">
+    <h2 id="ports-h">3. Tap ports</h2>
+    <p class="hint long">Each port shows its number and the VLAN it is set to.</p>
+    <div class="grid" id="grid"></div>
+    <div class="row">
+      <button type="button" class="btn" id="clearAll">Clear all ports</button>
+      <span class="hint" id="assignedCount" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="opts-h">
+    <h2 id="opts-h">CLI options</h2>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="optVlanDefs"><span>Include VLAN definitions (vlan / name)</span></label>
+      <label class="toggle"><input type="checkbox" id="optDescription"><span>Set port description to VLAN name</span></label>
+      <label class="toggle"><input type="checkbox" id="optPortfast"><span>Include spanning-tree portfast</span></label>
+      <label class="toggle"><input type="checkbox" id="optNoShut"><span>Include no shutdown</span></label>
+      <label class="toggle"><input type="checkbox" id="optWriteMem"><span>Include write memory at the end</span></label>
+    </div>
+  </section>
+
+  <section class="card" id="configCard" aria-labelledby="config-h" hidden>
+    <h2 id="config-h">Config</h2>
+    <div class="chips" id="summary"></div>
+    <div class="actions">
+      <button type="button" class="btn primary big" id="downloadBtn">Download .txt</button>
+      <button type="button" class="btn big" id="copyBtn">Copy config</button>
+      <button type="button" class="btn big" id="shareBtn" hidden>Share .txt</button>
+    </div>
+    <p class="hint" id="fileInfo"></p>
+    <p class="hint" id="dlNote" hidden>Your browser blocked the download. Use Share .txt or Copy config instead.</p>
+    <pre id="config" aria-label="Generated Cisco config"></pre>
+    <p class="hint">Paste the config into the switch over PuTTY or SSH in privileged mode, check it with <code>show interfaces status</code>, and save. Your work is saved on this phone automatically.</p>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif; margin: 0; background: #f4f5f7; color: #1d2430; }
+button, input, select, .port, .pill { touch-action: manipulation; }
+:focus-visible { outline: 2px solid #0B2545; outline-offset: 2px; }
+
+header { background: #0B2545; color: #fff; display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; padding-top: calc(14px + env(safe-area-inset-top));
+  padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+header .logo { width: 44px; height: 44px; border-radius: 10px; flex: none; display: block; }
+header h1 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+header p { margin: 2px 0 0; font-size: .82rem; opacity: .8; }
+
+main { max-width: 760px; margin: 0 auto; padding: 14px 12px; padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+.card { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 14px; margin-bottom: 14px; }
+.card h2 { font-size: 1.05rem; margin: 0 0 6px; color: #0B2545; }
+.hint { font-size: .84rem; color: #5b6573; margin: 6px 0 10px; }
+.hint code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; color: #1d2430; }
+.lbl { display: block; font-size: .78rem; font-weight: 600; color: #5b6573; margin-bottom: 4px; }
+
+.setup { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.field { flex: 0 1 auto; min-width: 0; }
+.field.grow { flex: 1 1 170px; }
+.seg { display: inline-flex; background: #eef0f4; border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; min-height: 40px; min-width: 46px; padding: 6px 12px; border-radius: 7px; font: inherit; font-weight: 600; color: #334; cursor: pointer; }
+.seg button[aria-pressed=true] { background: #0B2545; color: #fff; }
+select, input[type=text] { width: 100%; min-height: 46px; padding: 8px 10px; font: inherit; font-size: 16px; border: 1px solid #c9d0da; border-radius: 9px; background: #fff; color: #1d2430; }
+select { -webkit-appearance: none; appearance: none; padding-right: 30px;
+  background-image: linear-gradient(45deg, transparent 50%, #5b6573 50%), linear-gradient(135deg, #5b6573 50%, transparent 50%);
+  background-position: calc(100% - 16px) 20px, calc(100% - 11px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 13px; border-radius: 22px;
+  border: 2px solid var(--c, #8a94a3); background: #fff; color: #1d2430; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; }
+.pill .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c, #8a94a3); flex: none; }
+.pill .vid { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+.pill[aria-pressed=true] { background: var(--c, #0B2545); border-color: #0B2545; color: #fff; }
+.pill[aria-pressed=true] .dot { background: #fff; }
+
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+@media (min-width: 600px) { .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+.port { min-height: 56px; padding: 4px 2px; border-radius: 9px; border: 1.5px solid #c9d0da; background: #f4f6f9; color: #1d2430;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font: inherit; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.port .n { font-size: 1.1rem; font-weight: 700; line-height: 1.15; }
+.port .v { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .68rem; line-height: 1.1; opacity: .55; }
+.port.set { background: var(--c); border-color: var(--c); color: #fff; }
+.port.set .v { opacity: 1; }
+.port:active { transform: scale(.96); }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row .hint { margin: 0; }
+.btn { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1px solid #c9d0da; background: #fff; color: #0B2545; font: inherit; font-weight: 600; cursor: pointer; }
+.btn.primary { background: #0B2545; border-color: #0B2545; color: #fff; }
+.btn.big { min-height: 50px; font-size: 1rem; flex: 1 1 140px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:active:not(:disabled) { filter: brightness(.94); }
+.btn.done { background: #15803d; border-color: #15803d; color: #fff; }
+
+.range { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.range .field { flex: 1 1 90px; }
+.range .vlan-field { flex: 2 1 170px; }
+.range .btn { flex: 1 1 100%; }
+@media (min-width: 600px) { .range .btn { flex: 0 0 auto; } }
+
+.toggles { display: grid; gap: 4px; }
+.toggle { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: .95rem; cursor: pointer; }
+.toggle input { width: 24px; height: 24px; margin: 0; accent-color: #0B2545; flex: none; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 18px; border: 1.5px solid var(--c); font-size: .88rem; background: #fff; }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.chip b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#fileInfo { margin-bottom: 8px; }
+pre#config { margin: 0 0 10px; padding: 12px; background: #0f1724; color: #e6edf6; border-radius: 10px; overflow: auto; max-height: 60vh;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.45; white-space: pre; -webkit-user-select: text; user-select: text; }
+
+#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+  background: #0B2545; color: #fff; padding: 10px 18px; border-radius: 22px; font-weight: 600; font-size: .95rem; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s; max-width: calc(100vw - 32px); z-index: 10; text-align: center; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Compact phone layout so setup, VLANs, quick range and the port grid fit on one iPhone screen */
+@media (max-width: 599px) {
+  header { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 10px; }
+  header .logo { width: 40px; height: 40px; }
+  main { padding-top: 10px; }
+  .card { padding: 10px 12px; margin-bottom: 10px; }
+  .card h2 { margin-bottom: 4px; }
+  .hint { margin: 3px 0 7px; }
+  .setup { gap: 8px 10px; }
+  select, input[type=text] { min-height: 42px; }
+  select { background-position: calc(100% - 16px) 18px, calc(100% - 11px) 18px; }
+  .seg button { min-height: 36px; }
+  .pill { min-height: 40px; padding: 5px 11px; font-size: .9rem; }
+  .pills { gap: 6px; }
+  .range { gap: 8px; }
+  .range .btn { min-height: 42px; }
+  .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+  .port { min-height: 44px; }
+  .port .n { font-size: 1rem; }
+  .port .v { font-size: .6rem; }
+}
+@media (max-width: 599px) {
+  .hint.long, #naming { display: none; }
+  #brushHint { font-size: .8rem; }
+  .range .vlan-field { flex: 1 1 120px; }
+  .range .btn { flex: 0 0 auto; }
+}
+
+header { position: sticky; top: 0; z-index: 5; }
+@media (max-width: 430px) {
+  .pill { padding: 5px 7px; gap: 5px; font-size: .86rem; }
+  .range .field { flex: 0.8 1 64px; }
+  .range .vlan-field { flex: 1.4 1 104px; }
+  .range select { padding-left: 8px; padding-right: 20px; font-size: 15px; background-position: calc(100% - 12px) 18px, calc(100% - 7px) 18px; }
+  .range .btn { padding: 8px 10px; font-size: .9rem; }
+}
+@media (max-width: 430px) {
+  .range { gap: 6px; }
+  .range .field { flex: 0 0 58px; }
+  .range .vlan-field { flex: 1 1 100px; }
+}
+@media (max-width: 599px) {
+  .card { margin-bottom: 8px; }
+  .grid { gap: 4px; }
+}
+.chips .chip { flex: 0 0 calc(50% - 4px); }
+@media (max-width: 430px) { .chips .chip { font-size: .8rem; padding: 5px 8px; gap: 5px; } }
